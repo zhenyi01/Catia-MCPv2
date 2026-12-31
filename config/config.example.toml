@@ -1,0 +1,29 @@
+[server]
+# Optional shape_factory_experimental registers catia_rib/catia_slot/catia_stiffener.
+# Default off: requires isolated R31 live acceptance before any production promotion.
+# all_tools exposes every implemented route, including unverified increments.
+# It does not certify full or bypass document, state, parameter or license checks.
+name = "catia-v5-v2"
+backend = "real"
+profiles = ["core", "legacy54"]
+operation_timeout_sec = 60.0
+queue_size = 128
+
+[filesystem]
+read_roots = ["{project_root}\\workspace"]
+write_roots = ["{project_root}\\workspace"]
+# Add only exact user-authorized workspaces on the local machine, for example:
+# read_roots = ["{project_root}\\workspace", "D:\\test\\test-catiav5"]
+# write_roots = ["{project_root}\\workspace", "D:\\test\\test-catiav5"]
+allow_overwrite = false
+
+[catia]
+auto_launch = false
+visible = true
+protected_documents = []
+
+[http]
+enabled = false
+host = "127.0.0.1"
+port = 8765
+path = "/mcp"

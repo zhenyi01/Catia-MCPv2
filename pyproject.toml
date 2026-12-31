@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "catia-agent-mcpv2"
+version = "0.1.0"
+description = "Safety-gated MCP v2 server for CATIA V5 automation"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "mcp==2.1.1",
+  "pypdf>=6.10,<7",
+  "pydantic>=2.13,<3",
+  "pywin32==312",
+  "jsonschema>=4.23,<5",
+]
+
+[project.optional-dependencies]
+mesh = ["cadquery-ocp==7.9.3.1.1"]
+dev = [
+  "mypy>=1.17,<2",
+  "pytest>=8,<9",
+  "pytest-asyncio>=0.26,<1",
+  "ruff>=0.12,<1",
+  "types-jsonschema>=4.26,<5",
+]
+
+[project.scripts]
+catia-agent-mcpv2 = "catia_agent_mcpv2.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "SIM105"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+packages = ["catia_agent_mcpv2"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["win32com.*", "pythoncom"]
+ignore_missing_imports = true

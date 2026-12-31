@@ -1,0 +1,22 @@
+[server]
+name = "catia-v5-v2"
+backend = "real"
+profiles = ["core", "legacy54", "surface", "assembly", "drawing", "full", "all_tools", "shape_factory_experimental", "inspection_bom_experimental"]
+operation_timeout_sec = 180.0
+queue_size = 128
+
+[filesystem]
+read_roots = ["{project_root}/workspace"]
+write_roots = ["{project_root}/workspace"]
+allow_overwrite = false
+
+[catia]
+auto_launch = true
+visible = true
+protected_documents = []
+
+[http]
+enabled = true
+host = "127.0.0.1"
+port = 8765
+path = "/mcp"
